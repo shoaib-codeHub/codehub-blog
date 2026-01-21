@@ -1,6 +1,10 @@
 import express from "express"
 import bodyParser from "body-parser";
 
+// Vercel Web Analytics is configured via the header.ejs partial
+// The analytics script will automatically track page views when deployed to Vercel
+// Make sure to enable Web Analytics in your Vercel dashboard
+
 const app = express()
 const port = process.env.PORT || 8080;
 
