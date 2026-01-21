@@ -51,6 +51,10 @@ app.get('/about', (req, res) => {
     res.render("about.ejs")
 })
 
+app.get('/speed-insights', (req, res) => {
+    res.render("speed-insights.ejs")
+})
+
 app.listen(port, () => {
     console.log(`Example app listening on port ${port}`)
 })

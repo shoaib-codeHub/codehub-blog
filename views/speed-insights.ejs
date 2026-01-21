@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Started with Speed Insights</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <style>
+        .docs-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            line-height: 1.8;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .docs-container h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .docs-container h2 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+        .docs-container h3 {
+            font-size: 1.3rem;
+            color: #555;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .docs-container p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .docs-container ul, .docs-container ol {
+            color: #666;
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        .docs-container li {
+            margin-bottom: 10px;
+        }
+        .docs-container code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #333;
+            line-height: 1.4;
+        }
+        .note {
+            background: #f0f7ff;
+            border-left: 4px solid #0066cc;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            color: #004085;
+        }
+        .tab-container {
+            margin: 20px 0;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .tabs {
+            display: flex;
+            background: #f5f5f5;
+            border-bottom: 1px solid #e0e0e0;
+            flex-wrap: wrap;
+        }
+        .tab-button {
+            padding: 12px 20px;
+            background: #f5f5f5;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #666;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .tab-button:hover {
+            background: #efefef;
+        }
+        .tab-button.active {
+            background: white;
+            color: #0066cc;
+            border-bottom: 2px solid #0066cc;
+        }
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: white;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .docs-container a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        .docs-container a:hover {
+            text-decoration: underline;
+        }
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .next-steps {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        .next-steps ul {
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <main class="docs-container">
+        <h1>Getting Started with Speed Insights</h1>
+        <p class="hero-subtitle">
+            This guide will help you get started with using Vercel Speed Insights on your project, showing you how to enable it, add the package to your project, deploy your app to Vercel, and view your data in the dashboard.
+        </p>
+
+        <div class="note">
+            <strong>💡 Note:</strong> To view instructions on using the Vercel Speed Insights in your project for your framework, refer to the framework-specific sections below.
+        </div>
+
+        <h2>Prerequisites</h2>
+        <ul>
+            <li>A Vercel account. If you don't have one, you can <a href="https://vercel.com/signup">sign up for free</a>.</li>
+            <li>A Vercel project. If you don't have one, you can <a href="https://vercel.com/new">create a new project</a>.</li>
+            <li>The Vercel CLI installed. If you don't have it, you can install it using the following command:</li>
+        </ul>
+
+        <div class="tab-container">
+            <div class="tabs">
+                <button class="tab-button active" onclick="switchTab(event, 'cli-pnpm')">pnpm</button>
+                <button class="tab-button" onclick="switchTab(event, 'cli-yarn')">yarn</button>
+                <button class="tab-button" onclick="switchTab(event, 'cli-npm')">npm</button>
+                <button class="tab-button" onclick="switchTab(event, 'cli-bun')">bun</button>
+            </div>
+            <div id="cli-pnpm" class="tab-content active">
+                <div class="code-block">pnpm i vercel</div>
+            </div>
+            <div id="cli-yarn" class="tab-content">
+                <div class="code-block">yarn i vercel</div>
+            </div>
+            <div id="cli-npm" class="tab-content">
+                <div class="code-block">npm i vercel</div>
+            </div>
+            <div id="cli-bun" class="tab-content">
+                <div class="code-block">bun i vercel</div>
+            </div>
+        </div>
+
+        <h2>Setup Steps</h2>
+
+        <h3>1. Enable Speed Insights in Vercel</h3>
+        <p>
+            On the <a href="https://vercel.com/dashboard">Vercel dashboard</a>, select your Project followed by the <strong>Speed Insights</strong> tab. Then, select <strong>Enable</strong> from the dialog.
+        </p>
+        <div class="note">
+            <strong>💡 Note:</strong> Enabling Speed Insights will add new routes (scoped at <code>/_vercel/speed-insights/*</code>) after your next deployment.
+        </div>
+
+        <h3>2. Add @vercel/speed-insights to your project</h3>
+        <p>Using the package manager of your choice, add the <code>@vercel/speed-insights</code> package to your project:</p>
+
+        <div class="tab-container">
+            <div class="tabs">
+                <button class="tab-button active" onclick="switchTab(event, 'install-pnpm')">pnpm</button>
+                <button class="tab-button" onclick="switchTab(event, 'install-yarn')">yarn</button>
+                <button class="tab-button" onclick="switchTab(event, 'install-npm')">npm</button>
+                <button class="tab-button" onclick="switchTab(event, 'install-bun')">bun</button>
+            </div>
+            <div id="install-pnpm" class="tab-content active">
+                <div class="code-block">pnpm i @vercel/speed-insights</div>
+            </div>
+            <div id="install-yarn" class="tab-content">
+                <div class="code-block">yarn i @vercel/speed-insights</div>
+            </div>
+            <div id="install-npm" class="tab-content">
+                <div class="code-block">npm i @vercel/speed-insights</div>
+            </div>
+            <div id="install-bun" class="tab-content">
+                <div class="code-block">bun i @vercel/speed-insights</div>
+            </div>
+        </div>
+
+        <h3>3. Add the SpeedInsights Component to your app</h3>
+        <p>
+            The implementation depends on your framework. Here are examples for the most common frameworks:
+        </p>
+
+        <h4>Next.js (Pages Router)</h4>
+        <p>Add the following component to your main app file:</p>
+        <div class="code-block">
+import type { AppProps } from 'next/app';
+import { SpeedInsights } from '@vercel/speed-insights/next';
+
+function MyApp({ Component, pageProps }: AppProps) {
+  return (
+    &lt;&gt;
+      &lt;Component {...pageProps} /&gt;
+      &lt;SpeedInsights /&gt;
+    &lt;/&gt;
+  );
+}
+
+export default MyApp;
+        </div>
+
+        <h4>Next.js (App Router)</h4>
+        <p>Add the following component to the root layout:</p>
+        <div class="code-block">
+import { SpeedInsights } from "@vercel/speed-insights/next";
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;head&gt;
+        &lt;title&gt;Next.js&lt;/title&gt;
+      &lt;/head&gt;
+      &lt;body&gt;
+        {children}
+        &lt;SpeedInsights /&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}
+        </div>
+
+        <h4>React / Create React App</h4>
+        <p>Add the following component to the main app file:</p>
+        <div class="code-block">
+import { SpeedInsights } from '@vercel/speed-insights/react';
+
+export default function App() {
+  return (
+    &lt;div&gt;
+      {/* ... */}
+      &lt;SpeedInsights /&gt;
+    &lt;/div&gt;
+  );
+}
+        </div>
+
+        <h4>Vue / Nuxt</h4>
+        <p>Add the following component to your app template:</p>
+        <div class="code-block">
+&lt;script setup&gt;
+import { SpeedInsights } from '@vercel/speed-insights/vue';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;SpeedInsights /&gt;
+&lt;/template&gt;
+        </div>
+
+        <h4>Remix</h4>
+        <p>Add the following component to your root file:</p>
+        <div class="code-block">
+import { SpeedInsights } from '@vercel/speed-insights/remix';
+
+export default function App() {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;body&gt;
+        {/* ... */}
+        &lt;SpeedInsights /&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}
+        </div>
+
+        <h4>SvelteKit</h4>
+        <p>Add the following code to your layout file:</p>
+        <div class="code-block">
+import { injectSpeedInsights } from "@vercel/speed-insights/sveltekit";
+
+injectSpeedInsights();
+        </div>
+
+        <h4>Astro</h4>
+        <p>Add the following component to one of your layout components:</p>
+        <div class="code-block">
+---
+import SpeedInsights from '@vercel/speed-insights/astro';
+const { title, description } = Astro.props;
+---
+&lt;title&gt;{title}&lt;/title&gt;
+&lt;meta name="title" content={title} /&gt;
+&lt;meta name="description" content={description} /&gt;
+
+&lt;SpeedInsights /&gt;
+        </div>
+
+        <h4>HTML</h4>
+        <p>Add the following scripts before the closing tag of the <code>&lt;body&gt;</code>:</p>
+        <div class="code-block">
+&lt;script&gt;
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+&lt;/script&gt;
+&lt;script defer src="/_vercel/speed-insights/script.js"&gt;&lt;/script&gt;
+        </div>
+
+        <h3>4. Deploy your app to Vercel</h3>
+        <p>
+            You can deploy your app to Vercel's global CDN by running the following command from your terminal:
+        </p>
+        <div class="code-block">vercel deploy</div>
+        <p>
+            Alternatively, you can <a href="https://vercel.com/docs/git-integrations">connect your project's git repository</a>, which will enable Vercel to deploy your latest pushes and merges to main.
+        </p>
+        <p>
+            Once your app is deployed, it's ready to begin tracking performance metrics.
+        </p>
+        <div class="note">
+            <strong>💡 Note:</strong> If everything is set up correctly, you should be able to find the <code>/_vercel/speed-insights/script.js</code> script inside the body tag of your page.
+        </div>
+
+        <h3>5. View your data in the dashboard</h3>
+        <p>
+            Once your app is deployed, and users have visited your site, you can view the data in the dashboard.
+        </p>
+        <p>
+            To do so, go to your <a href="https://vercel.com/dashboard">Vercel dashboard</a>, select your project, and click the <strong>Speed Insights</strong> tab.
+        </p>
+        <p>
+            After a few days of visitors, you'll be able to start exploring your metrics. For more information on how to use Speed Insights, see the <a href="https://vercel.com/docs/speed-insights">Speed Insights documentation</a>.
+        </p>
+
+        <h2>Learn more about Vercel Speed Insights</h2>
+        <p>
+            Learn more about how Vercel supports <a href="https://vercel.com/docs/speed-insights/privacy-policy">privacy and data compliance standards</a> with Vercel Speed Insights.
+        </p>
+
+        <h2>Next steps</h2>
+        <div class="next-steps">
+            <p>Now that you have Vercel Speed Insights set up, you can explore the following topics to learn more:</p>
+            <ul>
+                <li><a href="https://vercel.com/docs/speed-insights/package">Learn how to use the @vercel/speed-insights package</a></li>
+                <li><a href="https://vercel.com/docs/speed-insights/metrics">Learn about metrics</a></li>
+                <li><a href="https://vercel.com/docs/speed-insights/privacy-policy">Read about privacy and compliance</a></li>
+                <li><a href="https://vercel.com/docs/speed-insights/limits-and-pricing">Explore pricing</a></li>
+                <li><a href="https://vercel.com/docs/speed-insights/troubleshooting">Troubleshooting</a></li>
+            </ul>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+
+    <script>
+        function switchTab(evt, tabName) {
+            // Hide all tab contents
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+
+            // Remove active class from all tab buttons
+            const tabButtons = document.getElementsByClassName('tab-button');
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove('active');
+            }
+
+            // Show the selected tab content
+            const selectedTab = document.getElementById(tabName);
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+                evt.currentTarget.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
